@@ -1,3 +1,12 @@
+// HALCYON REACH — Chart 8 Worlds, Land the Rover, Bring the Crew Home.
+// Entry for make.fun bounty best-space-exploration-game-20261204-1200.
+// The game lives in game/ (static files, offline, keyboard + mouse): fly the survey ship
+// SSV Halcyon across the Vesper system, scan each world from orbit, land the rover
+// "Patience" to gather two samples per world, refit as you go, and dock home with a
+// finished chart before Sol 10. This program hands the game in: it copies game/ and
+// screenshots/ beside this file to /output and writes /output/dossier.json, the summary
+// the judge reads, with the vendored make.fun library.
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -19,6 +28,9 @@ import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
+const GAME_TITLE = 'HALCYON REACH';
+const GAME_TAGLINE = 'Chart 8 worlds, land the rover, bring the crew home before Sol 10.';
+
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
@@ -26,6 +38,8 @@ mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
+
+console.log(`${GAME_TITLE}: ${GAME_TAGLINE} Handing in game/ and screenshots/, writing the dossier.`);
 
 // The scorer's own caps (reference/gate.json): only text_max_bytes shapes the bytes; the others refuse an entry the
 // scorer would refuse (more than 4 screenshots or one over 256 KiB; more than 993 files in game/ or 48 MiB of game
